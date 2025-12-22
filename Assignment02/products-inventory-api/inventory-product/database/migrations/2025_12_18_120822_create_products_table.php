@@ -18,7 +18,8 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2);
-            $table->timestamp('created_at');
+            $table->decimal('stock', 10, 2)->default(0);
+            $table->timestamps('created_at', 'updated_at');
         });
     }
 
