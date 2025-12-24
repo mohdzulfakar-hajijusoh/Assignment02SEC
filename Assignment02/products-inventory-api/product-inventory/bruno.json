@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "product-inventory",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
