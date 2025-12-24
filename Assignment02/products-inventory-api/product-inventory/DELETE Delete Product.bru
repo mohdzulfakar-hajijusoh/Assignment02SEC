@@ -1,0 +1,15 @@
+meta {
+  name: DELETE Delete Product
+  type: http
+  seq: 4
+}
+
+delete {
+  url: http://localhost:8000/api/products
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

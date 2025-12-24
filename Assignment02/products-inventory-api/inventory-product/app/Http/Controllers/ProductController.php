@@ -7,37 +7,33 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    /**
-     * GET /api/products
-     * List all products
-     */
+    //GET /api/productsph
+    //List all products
     public function index()
     {
-        $products = Product::all();
-        return response()->json($products, 200);
+        $Products = Product::all();
+        return response()->json($Products, 200);
     }
 
-    /**
-     * GET /api/products/{id}
-     * Show single product
-     */
+    //GET /api/products/{id}
+    //Show single product
+    
     public function show($id)
     {
-        $product = Product::find($id);
+        $Products = Product::find($id);
 
-        if (!$product) {
+        if (!$Products) {
             return response()->json([
                 'message' => 'Product not found'
             ], 404);
         }
 
-        return response()->json($product, 200);
+        return response()->json($Products, 200);
     }
 
-    /**
-     * POST /api/products
-     * Create new product
-     */
+    //POST /api/products
+    //Create new product
+     
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -47,20 +43,19 @@ class ProductController extends Controller
             'stock'       => 'nullable|integer'
         ]);
 
-        $product = Product::create($validated);
+        $Products = Product::create($validated);
 
-        return response()->json($product, 201);
+        return response()->json($Products, 201);
     }
 
-    /**
-     * PUT /api/products/{id}
-     * Update product
-     */
+    //PUT /api/products/{id}
+    //Update product
+     
     public function update(Request $request, $id)
     {
-        $product = Product::find($id);
+        $Products = Product::find($id);
 
-        if (!$product) {
+        if (!$Products) {
             return response()->json([
                 'message' => 'Product not found'
             ], 404);
@@ -73,26 +68,24 @@ class ProductController extends Controller
             'stock'       => 'nullable|integer'
         ]);
 
-        $product->update($validated);
+        $Products->update($validated);
 
-        return response()->json($product, 200);
+        return response()->json($Products, 200);
     }
 
-    /**
-     * DELETE /api/products/{id}
-     * Delete product
-     */
+    //DELETE /api/products/{id}
+     
     public function destroy($id)
     {
-        $product = Product::find($id);
+        $Products = Product::find($id);
 
-        if (!$product) {
+        if (!$Products) {
             return response()->json([
                 'message' => 'Product not found'
             ], 404);
         }
 
-        $product->delete();
+        $Products->delete();
 
         return response()->json([
             'message' => 'Product deleted successfully'

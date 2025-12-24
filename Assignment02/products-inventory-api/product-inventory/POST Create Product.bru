@@ -1,0 +1,26 @@
+meta {
+  name: POST Create Product
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8000/api/products
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Mate Lipstick Pink",
+    "description": "Category: Makeup | Long-lasting Mate lipstick",
+    "price": 49.90,
+    "stock": 60
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
